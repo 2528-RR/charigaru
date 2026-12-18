@@ -1,3 +1,8 @@
+import {Capacitor} from '@capacitor/core'
+import {SpeechRecognition} from '@capacitor-community/speech-recognition'
+import {TextToSpeech} from '@capacitor-community/text-to-speech'
+import {QRCodeSVG} from 'qrcode.react'
+const nativeApp=Capacitor.isNativePlatform()
 import React,{useState,useEffect,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Bot,Flame,ChevronDown,ChevronRight,House,ChartColumn,Settings,Coffee,Plane,Briefcase,ShoppingBag,MessagesSquare,Shield,Mic,Square,Send,Volume2} from 'lucide-react'
@@ -17,7 +22,7 @@ function day(d:Date){return d.toLocaleDateString('sv-SE')}
 function streak(days:string[]){let d=new Date(),n=0;if(!days.includes(day(d)))d.setDate(d.getDate()-1);while(days.includes(day(d))){n++;d.setDate(d.getDate()-1)}return n}
 function contrast(hex:string){let [r,g,b]=hex.slice(1).match(/../g)!.map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b<=.183}
 const synth=window.speechSynthesis
-const Recognition=(window as any).SpeechRecognition||(window as any).webkitSpeechRecognition
+const Recognition=nativeApp||(window as any).SpeechRecognition||(window as any).webkitSpeechRecognition
 const normal=(s:string)=>s.toLowerCase().normalize().replace(/[\s\p{P}]/gu,'')
 function App(){
 const [p,set]=useState(load),[page,show]=useState('Home'),[scene,choose]=useState(0),[status,state]=useState('idle'),[msg,note]=useState(''),[voices,catalog]=useState<SpeechSynthesisVoice[]>([]),[ai,available]=useState(false),[chat,toggle]=useState(false),[input,type]=useState(''),[history,log]=useState<string[]>([]),[feedback,tell]=useState(''),[tries,retry]=useState(0),[search,filter]=useState(''),[field,pick]=useState<'target'|'native'>('target'),[back,returnTo]=useState('Home'),[done,finish]=useState(false),[online,connect]=useState(navigator.onLine),[words,learn]=useState<string[]>([])
@@ -36,11 +41,11 @@ let palette=palettes[p.theme as keyof typeof palettes]
 ;['royal','bright','sky','pale','accent'].forEach((k,i)=>root.style.setProperty('--'+k,p.accent&&[0,4].includes(i)?p.accent:palette[i]))
 root.style.setProperty('--tint',p.tint)
 },[p])
-useEffect(()=>{let read=()=>catalog(synth?.getVoices()||[]);read();synth?.addEventListener('voiceschanged',read)
+useEffect(()=>{let read=()=>nativeApp?TextToSpeech.getSupportedVoices().then(r=>catalog(r.voices)).catch(()=>catalog([])):catalog(synth?.getVoices()||[]);read();synth?.addEventListener('voiceschanged',read)
 function check(){connect(navigator.onLine);fetch(API+'/api/health',{cache:'no-store'}).then(x=>x.json()).then(x=>available(x.ai)).catch(()=>available(false))}
 check();window.addEventListener('online',check);window.addEventListener('offline',check)
 return ()=>{synth?.removeEventListener('voiceschanged',read);window.removeEventListener('online',check);window.removeEventListener('offline',check)}},[])
-function stop(){sound.current++;synth?.cancel();if(rec.current){rec.current.onend=null;rec.current.abort();rec.current=null}state('idle')}
+function stop(){sound.current++;synth?.cancel();if(nativeApp){void TextToSpeech.stop().catch(()=>{});void SpeechRecognition.stop().catch(()=>{})};if(rec.current){rec.current.onend=null;rec.current.abort();rec.current=null}state('idle')}
 function go(n:string){generation.current++;stop();show(n);note('');filter('');window.scrollTo(0,0);document.querySelector('main')?.focus({preventScroll:true})}
 function picker(f:'target'|'native'){pick(f);returnTo(page);go('Languages')}
 function play(text:string,slow=false){
@@ -48,11 +53,30 @@ if(rec.current)return
 stop();let token=sound.current
 let selected=matches.find(x=>x.name===v.name)||matches[0]
 if(!selected){note('No '+p.target+' voice is available here. Follow the text instead.');return}
+if(nativeApp){
+state('speaking')
+TextToSpeech.speak({text,lang:p.target,rate:slow?.6:v.slow?.75:v.speed,pitch:v.pitch,volume:v.volume,voice:voices.indexOf(selected)}).catch(()=>note('Device playback unavailable.')).finally(()=>{if(token===sound.current)state('idle')})
+return
+}
 const u=new SpeechSynthesisUtterance(text);u.lang=p.target;u.voice=selected;u.rate=slow?.6:v.slow?.75:v.speed;u.pitch=v.pitch;u.volume=v.volume
 u.onstart=()=>{if(sound.current===token)state('speaking')};u.onend=()=>{if(sound.current===token)state('idle')};u.onerror=()=>{if(sound.current===token){state('idle');note('Playback unavailable. Follow the text instead.')}};synth.speak(u)
 }
 function start(){log([]);tell('');learn([]);type('');retry(0);finish(false);toggle(false);go('Start')}
-function listen(){
+async function listen(){
+if(nativeApp){
+const token=generation.current
+if(status==='listening'){await SpeechRecognition.stop().catch(()=>{});state('idle');return}
+state('listening')
+try{
+const permission=await SpeechRecognition.requestPermissions()
+if(token!==generation.current)return
+if(permission.speechRecognition!=='granted')throw Error()
+const result=await SpeechRecognition.start({language:p.target,popup:true,maxResults:1})
+if(token===generation.current)type(result.matches?.[0]?.slice(0,400)||'')
+}catch{if(token===generation.current)note('Speech unavailable. Check microphone permissions or type instead.')}
+finally{if(token===generation.current)state('idle')}
+return
+}
 if(rec.current){rec.current.stop();return}
 if(!Recognition||!online){note('Voice needs an internet connection and a compatible browser. Type instead.');return}
 stop();note('');const r=new Recognition();rec.current=r;r.lang=p.target;r.continuous=true;r.interimResults=false
@@ -103,9 +127,10 @@ case 'Start':body=card(scenes[scene],<>{sample}<small>Practice the line above. Y
 case 'Practice':body=card(chat?'AI conversation':'Repeat the phrase',<>{bot()}{!chat||!history.length?sample:null}{history.slice(-4).map((line,i)=><div key={i} dir="auto" className={i%2?'bubble':'bubble mine'}>{line}{i%2===1&&chat&&<button disabled={disabled} onClick={()=>play(line)}>Listen</button>}</div>)}<div aria-live="polite">{feedback}</div>{!chat&&tries>0&&tip&&<small>General practice tip · {tip}</small>}{!done&&<><form onSubmit={e=>{e.preventDefault();send()}}><input aria-label="Answer" placeholder="Type or review your answer" dir="auto" maxLength={400} disabled={disabled} value={input} onChange={e=>type(e.target.value)}/><button aria-label="Send answer" disabled={disabled||!input.trim()}><Send/></button></form><div className="center">{mic(listen)}{status==='listening'?'Listening · Tap to stop':status==='thinking'?'Thinking…':'Tap to speak'}</div></>}{chat&&<button onClick={start}>Switch to phrase practice</button>}<button className="primary" onClick={()=>go('Recap')}>Finish lesson</button></>);break
 case 'Recap':body=card('Session recap',<>{bot('mini',history.length?'celebrating':'encouraging')}<b>{history.length/2} answers · {lang.name}</b><div className="bubble">{feedback||'Keep practicing at your own pace.'}</div>{words.length>0&&<p>New words · {words.join(', ')}</p>}<small>Next practice</small>{review(p.review.includes(id)?id:p.target+':'+((scene+1)%6))}{link('See progress','Progress')}</>);break
 case 'Progress':body=card('Your progress',<><b>{streak(p.days)} day streak · {p.count} answers</b><p>{p.learned.filter(x=>x.startsWith(p.target+':')).length} of 6 phrases matched in {p.target}</p><progress max="6" value={p.learned.filter(x=>x.startsWith(p.target+':')).length}/><b>Review next</b>{p.review.length?p.review.map(review):<small>No pending phrases.</small>}<b>Matched phrases</b>{p.learned.map(review)}{link('Pick a lesson','Scenarios')}</>);break
-case 'Settings':body=card('Settings',<>{bot()}<button onClick={()=>picker('native')}>I speak · {p.native}<ChevronRight/></button><button onClick={()=>picker('target')}>I’m learning · {p.target}<ChevronRight/></button><label>Level<select value={p.level} onChange={e=>update({level:e.target.value})}>{['Beginner','Intermediate','Advanced'].map(n=><option key={n}>{n}</option>)}</select></label>{link('Voice & speed','Voice')}{link('Colors & motion','Appearance')}{link('Privacy & local data','Data')}</>);break
+case 'Settings':body=card('Settings',<>{bot()}<button onClick={()=>picker('native')}>I speak · {p.native}<ChevronRight/></button><button onClick={()=>picker('target')}>I’m learning · {p.target}<ChevronRight/></button><label>Level<select value={p.level} onChange={e=>update({level:e.target.value})}>{['Beginner','Intermediate','Advanced'].map(n=><option key={n}>{n}</option>)}</select></label>{link('Voice & speed','Voice')}{link('Colors & motion','Appearance')}{link('Privacy & local data','Data')}{link('Install Charigaru','Install')}</>);break
 case 'Voice':body=card('Voice · '+p.target,<>{bot()}<label>Device voice<select value={v.name} onChange={e=>voice({name:e.target.value})}><option value="">First matching voice</option>{matches.map(x=><option key={x.voiceURI}>{x.name}</option>)}</select></label>{(['speed','pitch','volume'] as const).map(k=><label key={k}>{k} · {v[k]}<input type="range" min={k==='volume'?0:.5} max={k==='volume'?1:1.5} step=".1" value={v[k]} onChange={e=>voice({[k]:+e.target.value})}/></label>)}<label><input type="checkbox" checked={v.slow} onChange={e=>voice({slow:e.target.checked})}/> Slow teacher mode</label>{sample}{link('Done','Settings')}</>);break
 case 'Appearance':body=card('Colors & motion',<>{bot()}<b>{p.theme}</b><div className="row">{Object.entries(palettes).map(([n,a])=><button key={n} title={n} aria-label={n} className={'swatch '+(p.theme===n?'selected':'')} style={{background:a[0]}} onClick={()=>{update({theme:n,accent:''});note('')}}/>)}</div><label>Accent<input type="color" value={p.accent||palettes[p.theme as keyof typeof palettes][4]} onChange={e=>{if(contrast(e.target.value)){note('');update({accent:e.target.value})}else note('Choose a darker accent for white text.')}}/></label><label>Robot tint<input type="color" value={p.tint} onChange={e=>update({tint:e.target.value})}/></label><label>Background<select value={p.mode} onChange={e=>update({mode:e.target.value})}>{['Light','Dark','System'].map(n=><option key={n}>{n}</option>)}</select></label><label>Text size<input type="range" min="16" max="22" value={p.font} onChange={e=>update({font:+e.target.value})}/></label><label><input type="checkbox" checked={p.quiet} onChange={e=>update({quiet:e.target.checked})}/> Reduce motion</label>{link('Done','Settings')}</>);break
+case 'Install':body=card('Install Charigaru',<><div className="center"><QRCodeSVG value="https://charigaru-zjr8.onrender.com" size={168}/></div><p>Open the web app in Chrome on Android. From the browser menu choose Install app or Add to Home screen.</p><small>The QR code opens the web app. A signed Android release is not available yet.</small><a href="https://github.com/2528-RR/charigaru/actions">Android testing builds on GitHub</a>{link('Back','Settings')}</>);break
 case 'Data':body=card('Your data',<><p>This device stores your preferences, practice dates, totals and phrase IDs. Closing or reloading clears the conversation. Browser speech services may process audio remotely.</p><a download="charigaru.json" href={'data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(p))}>Export settings and progress</a><button onClick={()=>{if(confirm('Clear all local Charigaru data?')){localStorage.removeItem('charigaru');location.reload()}}}>Clear local data</button>{link('Back','Settings')}</>)
 }
 return <><div id="bg" dangerouslySetInnerHTML={{__html:waves}}/><header><div className="brand"><i><Bot/></i>Charigaru</div><div className="row"><span className="badge"><Flame/>{streak(p.days)}</span><button disabled={page==='Practice'} onClick={()=>picker('target')}>{lang.name}<ChevronDown/></button></div></header><main tabIndex={-1}>{!online&&<div className="bubble">Offline · Type to practice. Voice needs internet.</div>}{body}{msg&&<div className="bubble" role="status">{msg}</div>}<nav>{[House,ChartColumn,Settings].map((I,i)=>{let n=['Home','Progress','Settings'][i];return <button key={n} className={page===n?'active':''} onClick={()=>go(n)}><I/>{n}</button>})}</nav></main></>
