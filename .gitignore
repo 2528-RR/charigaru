@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.jks
+*.keystore
+__pycache__/
+*.db
+.venv/
+local.properties

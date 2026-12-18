@@ -1,0 +1,1 @@
+{"name":"charigaru","private":true,"type":"module","scripts":{"build":"tsc --noEmit && vite build apps/web","dev":"vite apps/web","test":"python -m unittest discover -s evals","mobile":"npm run build && cd apps/mobile && cap sync android"}}
