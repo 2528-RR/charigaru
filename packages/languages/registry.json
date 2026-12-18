@@ -285,7 +285,7 @@
       "Onde fica o portão?",
       "Tenho experiência.",
       "Quanto custa?",
-      "Como você está?",
+      "Como está?",
       "Preciso de ajuda."
     ]
   },
@@ -297,7 +297,7 @@
     "script": "Deva",
     "dir": "ltr",
     "tonal": false,
-    "romanization": "",
+    "romanization": "Learner Latin",
     "stt": {
       "provider": "browser",
       "model": "device default"
@@ -316,6 +316,14 @@
       "यह कितने का है?",
       "आप कैसे हैं?",
       "मुझे मदद चाहिए।"
+    ],
+    "readings": [
+      "Ek kŏfī dījie.",
+      "Geṭ kahā̃ hai?",
+      "Mujhe anubhav hai.",
+      "Yah kitne kā hai?",
+      "Āp kaise haĩ?",
+      "Mujhe madad chāhiye."
     ]
   },
   {
@@ -326,7 +334,7 @@
     "script": "Arab",
     "dir": "rtl",
     "tonal": false,
-    "romanization": "",
+    "romanization": "Learner Latin",
     "stt": {
       "provider": "browser",
       "model": "device default"
@@ -345,6 +353,14 @@
       "كم سعره؟",
       "كيف حالك؟",
       "أحتاج إلى مساعدة."
+    ],
+    "readings": [
+      "Qahwa min faḍlik.",
+      "Ayna al-bawwāba?",
+      "Ladayya khibra.",
+      "Kam siʿruhu?",
+      "Kayfa ḥāluk?",
+      "Aḥtāju ilā musāʿada."
     ]
   },
   {
@@ -374,6 +390,14 @@
       "いくらですか。",
       "お元気ですか。",
       "助けてください。"
+    ],
+    "readings": [
+      "Kōhī o onegai shimasu.",
+      "Tōjōguchi wa doko desu ka?",
+      "Keiken ga arimasu.",
+      "Ikura desu ka?",
+      "Ogenki desu ka?",
+      "Tasukete kudasai."
     ]
   },
   {
@@ -403,6 +427,14 @@
       "多少钱？",
       "你好吗？",
       "我需要帮助。"
+    ],
+    "readings": [
+      "Qǐng gěi wǒ yì bēi kāfēi.",
+      "Dēngjīkǒu zài nǎlǐ?",
+      "Wǒ yǒu jīngyàn.",
+      "Duōshao qián?",
+      "Nǐ hǎo ma?",
+      "Wǒ xūyào bāngzhù."
     ]
   },
   {
@@ -413,7 +445,7 @@
     "script": "Kore",
     "dir": "ltr",
     "tonal": false,
-    "romanization": "",
+    "romanization": "Revised Romanization",
     "stt": {
       "provider": "browser",
       "model": "device default"
@@ -432,6 +464,14 @@
       "얼마예요?",
       "잘 지내세요?",
       "도와주세요."
+    ],
+    "readings": [
+      "Keopi han jan juseyo.",
+      "Tapseunggu-ga eodiyeyo?",
+      "Gyeongheomi isseoyo.",
+      "Eolmayeyo?",
+      "Jal jinaeseyo?",
+      "Dowajuseyo."
     ]
   },
   {
@@ -442,7 +482,7 @@
     "script": "Cyrl",
     "dir": "ltr",
     "tonal": false,
-    "romanization": "",
+    "romanization": "Learner Latin",
     "stt": {
       "provider": "browser",
       "model": "device default"
@@ -461,6 +501,14 @@
       "Сколько стоит?",
       "Как дела?",
       "Мне нужна помощь."
+    ],
+    "readings": [
+      "Kofe, pozhaluysta.",
+      "Gde vykhod na posadku?",
+      "U menya yest opyt.",
+      "Skolko stoit?",
+      "Kak dela?",
+      "Mne nuzhna pomoshch."
     ]
   }
 ]
