@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 265" role="img" aria-label="Charigaru">
+<defs>
+<radialGradient id="shell" cx=".4" cy=".25" r=".76"><stop stop-color="white"/><stop offset=".61" stop-color="#f9fcff"/><stop offset=".85" stop-color="#d0e3fa"/><stop offset="1" stop-color="#8aafe0"/></radialGradient>
+<radialGradient id="blue" cx=".33" cy=".17" r=".85"><stop stop-color="white"/><stop offset=".35" stop-color="var(--sky,#8dbbf7)"/><stop offset=".82" stop-color="var(--tint,#1f6fe0)"/><stop offset="1" stop-color="#154891"/></radialGradient>
+<linearGradient id="visor" x2=".25" y2="1"><stop stop-color="#455d86"/><stop offset=".5" stop-color="#152541"/><stop offset="1" stop-color="#0b1020"/></linearGradient>
+<path id="star" d="M0 -18Q2 -2 14 0Q2 2 0 18Q-2 2 -14 0Q-2 -2 0 -18" fill="white"/>
+<g id="ear"><path d="M99 134L76 96" stroke="#94b7e4" stroke-width="7"/><circle cx="76" cy="96" r="7" fill="url(#blue)"/><ellipse cx="97" cy="159" rx="29" ry="40" fill="url(#shell)"/><ellipse cx="82" cy="159" rx="12" ry="29" fill="url(#blue)"/></g>
+<g id="hand" fill="url(#shell)" stroke="#fff"><rect x="103" y="216" width="53" height="39" rx="20"/><ellipse cx="114" cy="239" rx="10" ry="14"/><ellipse cx="130" cy="241" rx="11" ry="16"/><ellipse cx="146" cy="239" rx="10" ry="14"/></g>
+</defs>
+<style>
+.robot{animation:float 4s ease-in-out infinite;transform-origin:200px 210px}.eyes{transform-origin:200px 155px;animation:blink 5s infinite}.stars{animation:shine 2s ease-in-out infinite alternate}.ring,.dots,.point,.round{display:none}
+.listening .ring{display:block;animation:pulse 1.4s infinite;transform-origin:center}.listening .bulb,.encouraging .robot{filter:drop-shadow(0 0 9px white)}
+.thinking .eyes,.coaching .smile,.speaking .smile,.coaching .left{display:none}.thinking .dots{display:block;animation:shine .5s infinite alternate}.speaking .round,.coaching .round,.coaching .point{display:block}.speaking .round{transform-origin:200px 182px;animation:talk .32s infinite alternate}.celebrating .robot{animation:float .55s ease-in-out infinite}.celebrating .stars{animation:pulse .85s infinite;transform-origin:center}.encouraging .robot{animation:nod 2.4s infinite}
+@keyframes talk{to{transform:scaleY(.25)}}@keyframes pulse{from{transform:scale(.8)}to{transform:scale(1.13);opacity:0}}@keyframes nod{50%{transform:rotate(5deg) translateY(5px)}}@keyframes float{50%{transform:translateY(-7px)}}@keyframes blink{47%,53%{transform:scaleY(1)}50%{transform:scaleY(.1)}}@keyframes shine{to{opacity:.45}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<ellipse class="ring" cx="200" cy="145" rx="160" ry="108" fill="none" stroke="white" stroke-width="5"/>
+<path d="M40 206A164 164 0 0 1 360 206" fill="none" stroke="white" opacity=".65" stroke-width="2"/>
+<g class="stars"><use href="#star" x="33" y="129"/><use href="#star" x="103" y="49"/><use href="#star" x="355" y="81"/><use href="#star" transform="translate(374 177) scale(.65)"/><use href="#star" transform="translate(52 65) scale(.53)"/></g>
+<g class="robot">
+<path d="M200 82V35" stroke="#88aade" stroke-width="9"/><circle class="bulb" cx="200" cy="31" r="17" fill="url(#blue)" stroke="white" stroke-width="2"/>
+<path d="M227 31l8 -13m2 24 15 -7M169 35l-11 -10" stroke="white" stroke-linecap="round" stroke-width="5"/>
+<use href="#ear"/><use href="#ear" transform="translate(400) scale(-1 1)"/>
+<path d="M200 62C123 62 90 99 90 163Q90 242 200 242T310 163C310 99 277 62 200 62" fill="url(#shell)" stroke="white" stroke-width="2"/>
+<path d="M200 97Q111 97 111 158T200 219T289 158T200 97" fill="url(#visor)" stroke="#97b5db" stroke-width="4"/>
+<path d="M126 138Q146 91 250 110Q170 109 126 138" fill="white" opacity=".27"/>
+<g stroke="#edffff" stroke-width="8" stroke-linecap="round" fill="none" style="filter:drop-shadow(0 0 5px #78daff)">
+<path class="eyes" d="M146 158q12 -27 25 0M229 158q12 -27 25 0"/>
+<path class="smile" d="M189 178q11 13 22 0" stroke-width="4"/>
+<ellipse class="round" cx="200" cy="182" rx="10" ry="9" stroke-width="4"/>
+<path class="dots" d="M177 150h1m22 0h1m22 0h1"/></g>
+<g fill="#ffadbf"><ellipse cx="148" cy="177" rx="11" ry="5"/><ellipse cx="252" cy="177" rx="11" ry="5"/></g></g>
+<path d="M-5 265Q200 186 405 265" fill="var(--sky,#8dbbf7)" stroke="white" stroke-width="3"/>
+<use class="left" href="#hand"/><use href="#hand" transform="translate(400) scale(-1 1)"/>
+<path class="point" d="M119 216q-30 -22 -48 4q-6 19 15 20l8 18q12 6 12 -17q28 -1 13 -25" fill="url(#shell)" stroke="white"/>
+</svg>

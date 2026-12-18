@@ -1,0 +1,466 @@
+[
+  {
+    "locale": "es-ES",
+    "iso": "es",
+    "name": "Spanish",
+    "local": "Español",
+    "script": "Latn",
+    "dir": "ltr",
+    "tonal": false,
+    "romanization": "",
+    "stt": {
+      "provider": "browser",
+      "model": "device default"
+    },
+    "tts": {
+      "provider": "browser",
+      "voices": "runtime"
+    },
+    "tier": 3,
+    "scoring": "transcript only",
+    "curriculum": true,
+    "phrases": [
+      "Un café, por favor.",
+      "¿Dónde está la puerta?",
+      "Tengo experiencia.",
+      "¿Cuánto cuesta?",
+      "¿Cómo estás?",
+      "Necesito ayuda."
+    ]
+  },
+  {
+    "locale": "es-MX",
+    "iso": "es",
+    "name": "Spanish",
+    "local": "Español",
+    "script": "Latn",
+    "dir": "ltr",
+    "tonal": false,
+    "romanization": "",
+    "stt": {
+      "provider": "browser",
+      "model": "device default"
+    },
+    "tts": {
+      "provider": "browser",
+      "voices": "runtime"
+    },
+    "tier": 3,
+    "scoring": "transcript only",
+    "curriculum": false,
+    "phrases": [
+      "Un café, por favor.",
+      "¿Dónde está la puerta?",
+      "Tengo experiencia.",
+      "¿Cuánto cuesta?",
+      "¿Cómo estás?",
+      "Necesito ayuda."
+    ]
+  },
+  {
+    "locale": "en-US",
+    "iso": "en",
+    "name": "English",
+    "local": "English",
+    "script": "Latn",
+    "dir": "ltr",
+    "tonal": false,
+    "romanization": "",
+    "stt": {
+      "provider": "browser",
+      "model": "device default"
+    },
+    "tts": {
+      "provider": "browser",
+      "voices": "runtime"
+    },
+    "tier": 3,
+    "scoring": "transcript only",
+    "curriculum": true,
+    "phrases": [
+      "A coffee, please.",
+      "Where is the gate?",
+      "I have experience.",
+      "How much is it?",
+      "How are you?",
+      "I need help."
+    ]
+  },
+  {
+    "locale": "en-GB",
+    "iso": "en",
+    "name": "English",
+    "local": "English",
+    "script": "Latn",
+    "dir": "ltr",
+    "tonal": false,
+    "romanization": "",
+    "stt": {
+      "provider": "browser",
+      "model": "device default"
+    },
+    "tts": {
+      "provider": "browser",
+      "voices": "runtime"
+    },
+    "tier": 3,
+    "scoring": "transcript only",
+    "curriculum": false,
+    "phrases": [
+      "A coffee, please.",
+      "Where is the gate?",
+      "I have experience.",
+      "How much is it?",
+      "How are you?",
+      "I need help."
+    ]
+  },
+  {
+    "locale": "en-IN",
+    "iso": "en",
+    "name": "English",
+    "local": "English",
+    "script": "Latn",
+    "dir": "ltr",
+    "tonal": false,
+    "romanization": "",
+    "stt": {
+      "provider": "browser",
+      "model": "device default"
+    },
+    "tts": {
+      "provider": "browser",
+      "voices": "runtime"
+    },
+    "tier": 3,
+    "scoring": "transcript only",
+    "curriculum": false,
+    "phrases": [
+      "A coffee, please.",
+      "Where is the gate?",
+      "I have experience.",
+      "How much is it?",
+      "How are you?",
+      "I need help."
+    ]
+  },
+  {
+    "locale": "fr-FR",
+    "iso": "fr",
+    "name": "French",
+    "local": "Français",
+    "script": "Latn",
+    "dir": "ltr",
+    "tonal": false,
+    "romanization": "",
+    "stt": {
+      "provider": "browser",
+      "model": "device default"
+    },
+    "tts": {
+      "provider": "browser",
+      "voices": "runtime"
+    },
+    "tier": 3,
+    "scoring": "transcript only",
+    "curriculum": true,
+    "phrases": [
+      "Un café, s’il vous plaît.",
+      "Où est la porte ?",
+      "J’ai de l’expérience.",
+      "Combien ça coûte ?",
+      "Comment ça va ?",
+      "J’ai besoin d’aide."
+    ]
+  },
+  {
+    "locale": "de-DE",
+    "iso": "de",
+    "name": "German",
+    "local": "Deutsch",
+    "script": "Latn",
+    "dir": "ltr",
+    "tonal": false,
+    "romanization": "",
+    "stt": {
+      "provider": "browser",
+      "model": "device default"
+    },
+    "tts": {
+      "provider": "browser",
+      "voices": "runtime"
+    },
+    "tier": 3,
+    "scoring": "transcript only",
+    "curriculum": false,
+    "phrases": [
+      "Einen Kaffee, bitte.",
+      "Wo ist das Gate?",
+      "Ich habe Erfahrung.",
+      "Was kostet das?",
+      "Wie geht es dir?",
+      "Ich brauche Hilfe."
+    ]
+  },
+  {
+    "locale": "it-IT",
+    "iso": "it",
+    "name": "Italian",
+    "local": "Italiano",
+    "script": "Latn",
+    "dir": "ltr",
+    "tonal": false,
+    "romanization": "",
+    "stt": {
+      "provider": "browser",
+      "model": "device default"
+    },
+    "tts": {
+      "provider": "browser",
+      "voices": "runtime"
+    },
+    "tier": 3,
+    "scoring": "transcript only",
+    "curriculum": false,
+    "phrases": [
+      "Un caffè, per favore.",
+      "Dov’è il gate?",
+      "Ho esperienza.",
+      "Quanto costa?",
+      "Come stai?",
+      "Ho bisogno di aiuto."
+    ]
+  },
+  {
+    "locale": "pt-BR",
+    "iso": "pt",
+    "name": "Portuguese",
+    "local": "Português",
+    "script": "Latn",
+    "dir": "ltr",
+    "tonal": false,
+    "romanization": "",
+    "stt": {
+      "provider": "browser",
+      "model": "device default"
+    },
+    "tts": {
+      "provider": "browser",
+      "voices": "runtime"
+    },
+    "tier": 3,
+    "scoring": "transcript only",
+    "curriculum": false,
+    "phrases": [
+      "Um café, por favor.",
+      "Onde fica o portão?",
+      "Tenho experiência.",
+      "Quanto custa?",
+      "Como você está?",
+      "Preciso de ajuda."
+    ]
+  },
+  {
+    "locale": "pt-PT",
+    "iso": "pt",
+    "name": "Portuguese",
+    "local": "Português",
+    "script": "Latn",
+    "dir": "ltr",
+    "tonal": false,
+    "romanization": "",
+    "stt": {
+      "provider": "browser",
+      "model": "device default"
+    },
+    "tts": {
+      "provider": "browser",
+      "voices": "runtime"
+    },
+    "tier": 3,
+    "scoring": "transcript only",
+    "curriculum": false,
+    "phrases": [
+      "Um café, por favor.",
+      "Onde fica o portão?",
+      "Tenho experiência.",
+      "Quanto custa?",
+      "Como você está?",
+      "Preciso de ajuda."
+    ]
+  },
+  {
+    "locale": "hi-IN",
+    "iso": "hi",
+    "name": "Hindi",
+    "local": "हिन्दी",
+    "script": "Deva",
+    "dir": "ltr",
+    "tonal": false,
+    "romanization": "",
+    "stt": {
+      "provider": "browser",
+      "model": "device default"
+    },
+    "tts": {
+      "provider": "browser",
+      "voices": "runtime"
+    },
+    "tier": 3,
+    "scoring": "transcript only",
+    "curriculum": false,
+    "phrases": [
+      "एक कॉफ़ी दीजिए।",
+      "गेट कहाँ है?",
+      "मुझे अनुभव है।",
+      "यह कितने का है?",
+      "आप कैसे हैं?",
+      "मुझे मदद चाहिए।"
+    ]
+  },
+  {
+    "locale": "ar-SA",
+    "iso": "ar",
+    "name": "Arabic",
+    "local": "العربية",
+    "script": "Arab",
+    "dir": "rtl",
+    "tonal": false,
+    "romanization": "",
+    "stt": {
+      "provider": "browser",
+      "model": "device default"
+    },
+    "tts": {
+      "provider": "browser",
+      "voices": "runtime"
+    },
+    "tier": 3,
+    "scoring": "transcript only",
+    "curriculum": false,
+    "phrases": [
+      "قهوة من فضلك.",
+      "أين البوابة؟",
+      "لدي خبرة.",
+      "كم سعره؟",
+      "كيف حالك؟",
+      "أحتاج إلى مساعدة."
+    ]
+  },
+  {
+    "locale": "ja-JP",
+    "iso": "ja",
+    "name": "Japanese",
+    "local": "日本語",
+    "script": "Jpan",
+    "dir": "ltr",
+    "tonal": false,
+    "romanization": "Hepburn",
+    "stt": {
+      "provider": "browser",
+      "model": "device default"
+    },
+    "tts": {
+      "provider": "browser",
+      "voices": "runtime"
+    },
+    "tier": 3,
+    "scoring": "transcript only",
+    "curriculum": false,
+    "phrases": [
+      "コーヒーをお願いします。",
+      "搭乗口はどこですか。",
+      "経験があります。",
+      "いくらですか。",
+      "お元気ですか。",
+      "助けてください。"
+    ]
+  },
+  {
+    "locale": "zh-CN",
+    "iso": "zh",
+    "name": "Mandarin",
+    "local": "中文",
+    "script": "Hans",
+    "dir": "ltr",
+    "tonal": true,
+    "romanization": "Pinyin",
+    "stt": {
+      "provider": "browser",
+      "model": "device default"
+    },
+    "tts": {
+      "provider": "browser",
+      "voices": "runtime"
+    },
+    "tier": 3,
+    "scoring": "transcript only",
+    "curriculum": false,
+    "phrases": [
+      "请给我一杯咖啡。",
+      "登机口在哪里？",
+      "我有经验。",
+      "多少钱？",
+      "你好吗？",
+      "我需要帮助。"
+    ]
+  },
+  {
+    "locale": "ko-KR",
+    "iso": "ko",
+    "name": "Korean",
+    "local": "한국어",
+    "script": "Kore",
+    "dir": "ltr",
+    "tonal": false,
+    "romanization": "",
+    "stt": {
+      "provider": "browser",
+      "model": "device default"
+    },
+    "tts": {
+      "provider": "browser",
+      "voices": "runtime"
+    },
+    "tier": 3,
+    "scoring": "transcript only",
+    "curriculum": false,
+    "phrases": [
+      "커피 한 잔 주세요.",
+      "탑승구가 어디예요?",
+      "경험이 있어요.",
+      "얼마예요?",
+      "잘 지내세요?",
+      "도와주세요."
+    ]
+  },
+  {
+    "locale": "ru-RU",
+    "iso": "ru",
+    "name": "Russian",
+    "local": "Русский",
+    "script": "Cyrl",
+    "dir": "ltr",
+    "tonal": false,
+    "romanization": "",
+    "stt": {
+      "provider": "browser",
+      "model": "device default"
+    },
+    "tts": {
+      "provider": "browser",
+      "voices": "runtime"
+    },
+    "tier": 3,
+    "scoring": "transcript only",
+    "curriculum": false,
+    "phrases": [
+      "Кофе, пожалуйста.",
+      "Где выход на посадку?",
+      "У меня есть опыт.",
+      "Сколько стоит?",
+      "Как дела?",
+      "Мне нужна помощь."
+    ]
+  }
+]

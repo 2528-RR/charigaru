@@ -1,0 +1,8 @@
+<svg viewBox="0 0 1000 900" preserveAspectRatio="none"><defs>
+<linearGradient id="wave" x2=".15" y2="1"><stop stop-color="white" stop-opacity=".72"/><stop offset=".045" stop-color="var(--pale)" stop-opacity=".6"/><stop offset=".38" stop-color="var(--bright)" stop-opacity=".6"/><stop offset="1" stop-color="var(--royal)"/></linearGradient>
+</defs><g fill="url(#wave)" stroke="#ffffffb0" stroke-width="2" style="filter:drop-shadow(0 -4px 8px #ffffff77)">
+<path d="M-20 219 C270 278 439 762 1030 254V930H-20Z"/>
+<path d="M-20 562 C482 771 668 286 1020 365V930H-20Z"/>
+<path d="M-20 413 C345 431 494 940 1020 535V930H-20Z"/>
+<path d="M-20 722 C340 464 624 984 1020 651V930H-20Z"/>
+</g></svg>
